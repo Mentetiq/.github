@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Mentetiq/.github/main/profile/assets/banner.png?v=2" alt="Mentetiq — projects & tools by synt2x" width="100%" />
+  <img src="https://raw.githubusercontent.com/Mentetiq/.github/c51e0c4/profile/assets/banner.png" alt="Mentetiq — projects & tools by synt2x" width="100%" />
 </div>
 
 ## { About }
