@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/Mentetiq/.github/main/profile/assets/banner.png" alt="Mentetiq — projects & tools by synt2x" width="100%" />
+  <img src="https://raw.githubusercontent.com/Mentetiq/.github/main/profile/assets/banner.png?v=2" alt="Mentetiq — projects & tools by synt2x" width="100%" />
 </div>
 
 ## { About }
@@ -14,14 +14,14 @@
 ## { Stack }
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Rust-252335?style=for-the-badge&logo=rust&logoColor=FFA476" alt="Rust" />
-  <img src="https://img.shields.io/badge/Python-252335?style=for-the-badge&logo=python&logoColor=FFD27D" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-252335?style=for-the-badge&logo=typescript&logoColor=72D9FF" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/HTML-252335?style=for-the-badge&logo=html5&logoColor=FF8A5B" alt="HTML" />
+  <img src="https://img.shields.io/badge/Rust-1F1F22?style=for-the-badge&logo=rust&logoColor=FFFFFF" alt="Rust" />
+  <img src="https://img.shields.io/badge/Python-1F1F22?style=for-the-badge&logo=python&logoColor=D4D4D4" alt="Python" />
+  <img src="https://img.shields.io/badge/TypeScript-1F1F22?style=for-the-badge&logo=typescript&logoColor=B8B8B8" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/HTML-1F1F22?style=for-the-badge&logo=html5&logoColor=EBEBEB" alt="HTML" />
   <br />
-  <img src="https://img.shields.io/badge/CSS-252335?style=for-the-badge&logo=css&logoColor=D7A1FF" alt="CSS" />
-  <img src="https://img.shields.io/badge/Shell-252335?style=for-the-badge&logo=gnubash&logoColor=72DFAA" alt="Shell" />
-  <img src="https://img.shields.io/badge/C-252335?style=for-the-badge&logo=c&logoColor=C5C1CB" alt="C" />
+  <img src="https://img.shields.io/badge/CSS-1F1F22?style=for-the-badge&logo=css&logoColor=A6A6A6" alt="CSS" />
+  <img src="https://img.shields.io/badge/Shell-1F1F22?style=for-the-badge&logo=gnubash&logoColor=C6C6C6" alt="Shell" />
+  <img src="https://img.shields.io/badge/C-1F1F22?style=for-the-badge&logo=c&logoColor=8F8F8F" alt="C" />
 </p>
 
 ## { Projects }
@@ -37,8 +37,8 @@ More tools live under [@synt2x](https://github.com/synt2x) — including the **T
 ## { Links }
 
 <p align="center">
-  <a href="https://github.com/synt2x"><img src="https://img.shields.io/badge/GitHub-synt2x-252335?style=for-the-badge&logo=github&logoColor=FFA476" alt="GitHub: synt2x" /></a>
-  <a href="https://github.com/Mentetiq"><img src="https://img.shields.io/badge/GitHub-Mentetiq-252335?style=for-the-badge&logo=github&logoColor=72D9FF" alt="GitHub: Mentetiq" /></a>
+  <a href="https://github.com/synt2x"><img src="https://img.shields.io/badge/GitHub-synt2x-1F1F22?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub: synt2x" /></a>
+  <a href="https://github.com/Mentetiq"><img src="https://img.shields.io/badge/GitHub-Mentetiq-1F1F22?style=for-the-badge&logo=github&logoColor=B8B8B8" alt="GitHub: Mentetiq" /></a>
 </p>
 
 ---
