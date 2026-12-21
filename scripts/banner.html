@@ -2,176 +2,174 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Mentetiq — black &amp; white</title>
+<title>Mentetiq — monochrome minimal banner</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1200px; height: 360px; overflow: hidden; }
+  html, body { width: 1200px; height: 320px; overflow: hidden; }
   body {
-    font-family: Inter, 'Segoe UI', Arial, sans-serif;
-    background: #0a0a0a;
-    color: #f4f3ee;
+    font-family: Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    color: #f4f4f2;
+    background: #08080a;
   }
   .banner {
     position: relative;
     width: 1200px;
-    height: 360px;
-    display: flex;
+    height: 320px;
     overflow: hidden;
-    background: #0a0a0a;
+    background: #08080a;
+  }
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .glow.a {
+    width: 680px; height: 680px;
+    left: 560px; top: -320px;
+    background: radial-gradient(circle, rgba(255,255,255,.085) 0%, rgba(255,255,255,.02) 42%, transparent 68%);
+  }
+  .glow.b {
+    width: 520px; height: 520px;
+    left: -200px; top: 120px;
+    background: radial-gradient(circle, rgba(255,255,255,.04) 0%, transparent 66%);
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1.2px);
+    background-size: 28px 28px;
+    opacity: .16;
+  }
+  .dots::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, #08080a 0%, transparent 26%, transparent 72%, #08080a 100%);
   }
 
-  /* ---------- left: black editorial panel ---------- */
-  .left {
-    width: 748px;
-    height: 100%;
-    padding: 36px 54px 32px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: #0a0a0a;
-    color: #f4f3ee;
+  .content {
+    position: absolute;
+    left: 68px;
+    top: 50px;
   }
-  .meta {
+  .topline {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    gap: 9px;
     font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 500;
-    letter-spacing: 2.1px;
+    letter-spacing: 2.3px;
     text-transform: uppercase;
-    color: rgba(244, 243, 238, .58);
+    color: rgba(255,255,255,.52);
   }
-  .hero h1 {
-    font-size: 118px;
-    line-height: .86;
-    font-weight: 800;
-    letter-spacing: -5.6px;
-    color: #f4f3ee;
-    white-space: nowrap;
+  .topline svg { width: 14px; height: 14px; flex: none; }
+  h1 {
+    margin-top: 17px;
+    font-size: 82px;
+    line-height: .95;
+    font-weight: 600;
+    letter-spacing: -3.1px;
+    color: #f4f4f2;
   }
   .tagline {
-    margin-top: 22px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: 17px;
-    font-weight: 500;
-    letter-spacing: -.1px;
-    color: rgba(244, 243, 238, .82);
+    margin-top: 13px;
+    font-size: 16.5px;
+    font-weight: 450;
+    letter-spacing: -.15px;
+    color: rgba(255,255,255,.56);
   }
-  .tagline::before {
-    content: '';
-    width: 28px;
+
+  .vrule {
+    position: absolute;
+    left: 770px;
+    top: 60px;
+    bottom: 66px;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,.14) 28%, rgba(255,255,255,.14) 72%, transparent);
+  }
+  .emblem {
+    position: absolute;
+    right: 89px;
+    top: 40px;
+    width: 240px;
+    height: 240px;
+  }
+  .emblem svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  .rule {
+    position: absolute;
+    left: 68px; right: 68px; bottom: 66px;
     height: 1px;
-    background: rgba(244, 243, 238, .65);
+    background: rgba(255,255,255,.11);
   }
-  .left-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 18px;
-    border-top: 1px solid rgba(244, 243, 238, .28);
-    padding-top: 14px;
+  .foot {
+    position: absolute;
+    bottom: 29px;
     font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
     font-size: 10.5px;
-    letter-spacing: 1.5px;
+    font-weight: 500;
+    letter-spacing: 1.7px;
     text-transform: uppercase;
     white-space: nowrap;
   }
-  .left-foot .stack { color: rgba(244, 243, 238, .58); }
-  .left-foot .handle { color: #f4f3ee; }
-
-  /* ---------- right: paper panel with geometric mark ---------- */
-  .right {
-    position: relative;
-    flex: 1;
-    height: 100%;
-    background: #f4f3ee;
-    color: #0a0a0a;
-    display: grid;
-    place-items: center;
-  }
-  .right .fig {
-    position: absolute;
-    top: 24px;
-    left: 26px;
-    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
-    font-size: 10px;
-    letter-spacing: 1.8px;
-    text-transform: uppercase;
-    color: rgba(10, 10, 10, .55);
-  }
-  .right .tick {
-    position: absolute;
-    right: 24px;
-    top: 24px;
-    width: 10px;
-    height: 10px;
-    border: 1px solid #0a0a0a;
-  }
-  .right .tick::before {
-    content: '';
-    position: absolute;
-    left: 50%; top: 50%;
-    width: 4px; height: 4px;
-    margin: -2px 0 0 -2px;
-    background: #0a0a0a;
-  }
-  .mark {
-    width: 232px;
-    height: 200px;
-    margin-top: -34px;
-  }
-  .mark path { fill: #0a0a0a; }
-  .right .caption {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 34px;
-    background: #0a0a0a;
-    color: #f4f3ee;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-  .right .gridline {
-    position: absolute;
-    left: 26px; right: 26px;
-    bottom: 72px;
-    height: 1px;
-    background: rgba(10, 10, 10, .16);
-  }
+  .foot.left { left: 68px; color: rgba(255,255,255,.42); }
+  .foot.right { right: 68px; color: rgba(255,255,255,.62); letter-spacing: .9px; text-transform: none; }
 </style>
 </head>
 <body>
 <div class="banner">
-  <div class="left">
-    <div class="meta"><span>Organization profile</span><span>N° 001</span></div>
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+  <div class="dots"></div>
 
-    <div class="hero">
-      <h1>MENTETIQ</h1>
-      <div class="tagline">Small tools, visible results.</div>
+  <div class="content">
+    <div class="topline">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g stroke="#f4f4f2" stroke-width="2" stroke-linecap="round">
+          <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/>
+        </g>
+      </svg>
+      Projects &amp; tools by synt2x
     </div>
-
-    <div class="left-foot">
-      <span class="stack">Rust / Python / TypeScript / HTML / CSS / Shell / C</span>
-      <span class="handle">github.com/Mentetiq</span>
-    </div>
+    <h1>Mentetiq</h1>
+    <div class="tagline">Small tools, visible results.</div>
   </div>
 
-  <div class="right">
-    <span class="fig">Fig. 01 — Mark</span>
-    <span class="tick"></span>
-    <svg class="mark" viewBox="0 0 220 190" aria-hidden="true">
-      <path d="M0 190V0h52l58 92 58-92h52v190h-46V66l-52 82h-24L46 66v124Z"/>
+  <div class="vrule"></div>
+
+  <div class="emblem">
+    <svg viewBox="0 0 220 220" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ray" x1="110" y1="60" x2="110" y2="164" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#ffffff"/>
+          <stop offset="1" stop-color="#9a9aa2"/>
+        </linearGradient>
+        <radialGradient id="soft" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 110) rotate(90) scale(96)">
+          <stop stop-color="#ffffff" stop-opacity="0.08"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="110" cy="110" r="96" fill="url(#soft)"/>
+      <circle cx="110" cy="110" r="88" stroke="#ffffff" stroke-opacity="0.15" stroke-width="1"/>
+      <circle cx="110" cy="110" r="66" stroke="#ffffff" stroke-opacity="0.11" stroke-width="1" stroke-dasharray="2 7"/>
+      <path d="M152.4 38.1A88 88 0 0 1 197.2 85.4" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="180.2" cy="58.7" r="3" fill="#f4f4f2"/>
+      <circle cx="49.7" cy="157.1" r="2" fill="#ffffff" fill-opacity="0.55"/>
+
+      <g stroke="url(#ray)" stroke-linecap="round">
+        <path d="M110 58V162M58 110H162" stroke-width="2.8"/>
+        <g stroke-width="2.1" stroke-opacity="0.84">
+          <path d="M77.2 77.2 142.8 142.8M142.8 77.2 77.2 142.8" transform="translate(32.8 32.8) scale(0.702)"/>
+        </g>
+      </g>
+      <circle cx="110" cy="110" r="5" fill="#f4f4f2"/>
+      <circle cx="110" cy="110" r="11" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1"/>
     </svg>
-    <span class="gridline"></span>
-    <div class="caption">Projects &amp; tools by synt2x</div>
   </div>
+
+  <div class="rule"></div>
+  <div class="foot left">Rust · Python · TypeScript · HTML · CSS · Shell · C</div>
+  <div class="foot right">github.com/Mentetiq</div>
 </div>
 </body>
 </html>
