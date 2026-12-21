@@ -22,6 +22,7 @@
 | # | Project | What it does |
 | :--- | :--- | :--- |
 | 01 | **[rust-qua](https://github.com/synt2x/rust-qua)** | Rust skill for coding agents: review, tests, clippy, performance — and building or rewriting apps in Rust.<br /><sub>Rust · agents · clippy · tests</sub> |
+| 02 | **[rustontun](https://github.com/Mentetiq/rustontun)** | Pure-Rust VPN/proxy client & server for Windows: VLESS REALITY/Vision, Trojan, Shadowsocks and Hysteria2, Happ/Remnawave subscriptions, glass WebView2 UI in 18 languages.<br /><sub>Rust · VPN · VLESS · REALITY · Hysteria2 · WebView2</sub> |
 
 More tools live under [@synt2x](https://github.com/synt2x) — including the **Tiny CLIs** collection: `json-pretty`, `epoch`, `port`, `b64url`, `wordcount`, `ts`, `slug`, `randpass`, `upper`, `dupcheck`.
 
