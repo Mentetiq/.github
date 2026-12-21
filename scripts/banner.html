@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mentetiq — glass banner</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 380px; overflow: hidden; }
+  body {
+    font-family: Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    color: #fff;
+    background: #1e1728;
+  }
+  .banner {
+    position: relative;
+    width: 1200px;
+    height: 380px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(56% 88% at 10% 12%, rgba(255, 156, 102, .72) 0%, rgba(255, 122, 82, .30) 40%, transparent 72%),
+      radial-gradient(42% 64% at 92% 20%, rgba(165, 112, 255, .42) 0%, transparent 70%),
+      radial-gradient(46% 64% at 82% 104%, rgba(114, 217, 255, .22) 0%, transparent 70%),
+      radial-gradient(70% 92% at 48% 110%, rgba(255, 99, 58, .34) 0%, transparent 66%),
+      linear-gradient(120deg, #211a2b 0%, #2c1f31 38%, #28202f 60%, #1f1a2c 100%);
+  }
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, .10) 1px, transparent 1.15px);
+    background-size: 26px 26px;
+    opacity: .22;
+  }
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .08);
+  }
+  .ring.r1 { width: 560px; height: 560px; right: -190px; top: -250px; }
+  .ring.r2 { width: 380px; height: 380px; right: -100px; top: -160px; border-color: rgba(255, 255, 255, .06); }
+
+  .panel {
+    position: absolute;
+    left: 34px; top: 28px; right: 34px; bottom: 28px;
+    border-radius: 28px;
+    padding: 34px 46px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, rgba(52, 42, 64, .64), rgba(27, 22, 37, .66));
+    -webkit-backdrop-filter: blur(34px) saturate(130%);
+    backdrop-filter: blur(34px) saturate(130%);
+    border: 1px solid rgba(255, 255, 255, .20);
+    box-shadow:
+      0 26px 70px rgba(10, 8, 23, .45),
+      0 4px 16px rgba(9, 9, 25, .22),
+      inset 0 1px rgba(255, 255, 255, .13);
+  }
+
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .who { min-width: 0; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1.55px;
+    text-transform: uppercase;
+    color: #ffa476;
+  }
+  .eyebrow i { width: 5px; height: 5px; border-radius: 50%; background: #ffa476; box-shadow: 0 0 8px rgba(255, 164, 118, .7); }
+  h1 {
+    font-size: 70px;
+    line-height: .96;
+    font-weight: 700;
+    letter-spacing: -2.7px;
+    color: #fff;
+    text-shadow: 0 2px 22px rgba(10, 8, 23, .28);
+  }
+  .tagline {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16.5px;
+    font-weight: 500;
+    letter-spacing: -.1px;
+    color: rgba(255, 255, 255, .74);
+  }
+  .tagline svg { width: 19px; height: 18px; filter: drop-shadow(0 1px 9px rgba(255, 132, 72, .55)); flex: none; }
+
+  .glyph {
+    display: flex;
+    align-items: center;
+    font-family: 'JetBrains Mono', 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+    font-size: 168px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -14px;
+    padding: 0 14px 8px 0;
+    flex: none;
+  }
+  .glyph .b1 {
+    background: linear-gradient(160deg, #ffe5a6 0%, #ffa571 50%, #ff633a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 20px rgba(255, 132, 72, .32));
+  }
+  .glyph .b2 {
+    background: linear-gradient(160deg, #e2f7ff 0%, #8fe2ff 48%, #4fb4ee 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 20px rgba(114, 217, 255, .24));
+  }
+
+  .bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+  .chips { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .chip {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 13px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .065);
+    border: 1px solid rgba(255, 255, 255, .125);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .05);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .94);
+    white-space: nowrap;
+  }
+  .chip i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .handle {
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 13px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, .045);
+    border: 1px solid rgba(255, 255, 255, .10);
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .62);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+
+  <div class="panel">
+    <div class="top">
+      <div class="who">
+        <div class="eyebrow"><i></i>Projects &amp; tools by synt2x</div>
+        <h1>Mentetiq</h1>
+        <div class="tagline">
+          <svg viewBox="0 0 72 66" aria-hidden="true">
+            <defs>
+              <linearGradient id="shine" x2=".75" y2="1">
+                <stop stop-color="#ffe5a6"/><stop offset=".52" stop-color="#ffa571"/><stop offset="1" stop-color="#ff633a"/>
+              </linearGradient>
+            </defs>
+            <g fill="url(#shine)">
+              <path d="M31 7 Q33 7 34 12 C38 28 41 30 55 34 Q62 36 55 38 C40 42 38 45 34 60 Q32 68 30 60 C26 45 23 42 8 38 Q1 36 8 34 C23 30 26 27 30 11 Q30 8 31 7"/>
+              <path d="M57 0Q59 11 70 13Q59 15 57 26Q55 15 44 13Q55 11 57 0M59 44Q60 51 68 53Q60 54 59 62Q57 54 50 53Q57 51 59 44"/>
+            </g>
+          </svg>
+          Small tools, visible results.
+        </div>
+      </div>
+      <div class="glyph"><span class="b1">{</span><span class="b2">}</span></div>
+    </div>
+
+    <div class="bottom">
+      <div class="chips">
+        <span class="chip"><i style="background:#FFA476;box-shadow:0 0 7px rgba(255,164,118,.65)"></i>Rust</span>
+        <span class="chip"><i style="background:#FFD27D;box-shadow:0 0 7px rgba(255,210,125,.6)"></i>Python</span>
+        <span class="chip"><i style="background:#72D9FF;box-shadow:0 0 7px rgba(114,217,255,.6)"></i>TypeScript</span>
+        <span class="chip"><i style="background:#FF9B72;box-shadow:0 0 7px rgba(255,155,114,.6)"></i>HTML</span>
+        <span class="chip"><i style="background:#D7A1FF;box-shadow:0 0 7px rgba(215,161,255,.6)"></i>CSS</span>
+        <span class="chip"><i style="background:#72DFAA;box-shadow:0 0 7px rgba(114,223,170,.6)"></i>Shell</span>
+        <span class="chip"><i style="background:#C5C1CB"></i>C</span>
+      </div>
+      <div class="handle">github.com/Mentetiq</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

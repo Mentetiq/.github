@@ -1,0 +1,51 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mentetiq avatar — glass</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 640px; height: 640px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+    background:
+      radial-gradient(56% 88% at 8% 10%, rgba(255,156,102,.78) 0%, rgba(255,122,82,.32) 40%, transparent 72%),
+      radial-gradient(46% 66% at 94% 18%, rgba(165,112,255,.48) 0%, transparent 72%),
+      radial-gradient(48% 64% at 84% 102%, rgba(114,217,255,.26) 0%, transparent 70%),
+      radial-gradient(72% 92% at 46% 108%, rgba(255,99,58,.42) 0%, transparent 66%),
+      linear-gradient(120deg, #211a2b 0%, #2c1f31 38%, #28202f 60%, #1f1a2c 100%);
+  }
+  body::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.15px);
+    background-size: 26px 26px;
+    opacity: .22;
+  }
+  .glass {
+    position: absolute;
+    left: 42px; top: 42px;
+    width: 556px; height: 556px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(52,42,64,.66), rgba(27,22,37,.68));
+    -webkit-backdrop-filter: blur(34px) saturate(130%);
+    backdrop-filter: blur(34px) saturate(130%);
+    border: 2px solid rgba(255,255,255,.24);
+    box-shadow: 0 26px 70px rgba(10,8,23,.48), 0 4px 16px rgba(9,9,25,.28), inset 0 1px rgba(255,255,255,.14);
+  }
+  .letter {
+    position: absolute;
+    left: 0; top: 0;
+    font-family: Inter, 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    font-size: 330px;
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: -8px;
+    background: linear-gradient(160deg, #ffe5a6 0%, #ffa571 52%, #ff633a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 6px 26px rgba(255,132,72,.34));
+    transform: translate(158px, 135px);
+  }
+</style></head>
+<body>
+  <div class="glass"></div>
+  <div class="letter" id="letter">M</div>
+</body></html>
